@@ -23,6 +23,9 @@ open class SnowflakeInputPlugin : AbstractJdbcInputPlugin() {
             props["warehouse"] = t.getWarehouse()
         }
 
+        if (t.getAuthenticator().isNotEmpty()) {
+            props["authenticator"] = t.getAuthenticator()
+        }
         if (t.getPassword().isNotEmpty()) {
             props["password"] = t.getPassword()
         }
@@ -65,6 +68,10 @@ open class SnowflakeInputPlugin : AbstractJdbcInputPlugin() {
         @Config("warehouse")
         @ConfigDefault("\"\"")
         fun getWarehouse(): String
+
+        @Config("authenticator")
+        @ConfigDefault("\"\"")
+        fun getAuthenticator(): String
 
         @Config("privateKey")
         @ConfigDefault("\"\"")
